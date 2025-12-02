@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎅 Santa's Modern Shop</title>
+  </head>
+  <body>
+    <!-- Snowflakes container -->
+    <div class="snowflakes" aria-hidden="true">
+      <div class="snowflake">❅</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+      <div class="snowflake">❄</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+      <div class="snowflake">❄</div><div class="snowflake">❅</div><div class="snowflake">❆</div>
+      <div class="snowflake">❄</div>
+    </div>
+
+    <h1>🎅 Santa's Modern Shop 🎅</h1>
+    <div class="subtitle">"Refactored with Vite + TypeScript! No more page reloads!"</div>
+
+    <div class="controls">
+      <label>🔍 Search:</label>
+      <input type="text" id="search-input" placeholder="Search toys...">
+      
+      <label>📂 Category:</label>
+      <select id="category-select">
+        <option value="all">All Categories</option>
+        <option value="transport">Transport</option>
+        <option value="clothing">Clothing</option>
+        <option value="food">Food</option>
+        <option value="tech">Tech</option>
+        <option value="crafts">Crafts</option>
+      </select>
+      
+      <button id="search-btn" class="search-btn">Find Gifts! 🎁</button>
+    </div>
+
+    <div class="grid"></div>
+    
+    <footer style="text-align: center; margin-top: 50px; color: #7f8c8d;">
+      <p>Made with ❤️ and ☕ by the North Pole Dev Team (Modern Division)</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
