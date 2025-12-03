@@ -8,7 +8,8 @@ import type { Product } from './types';
 let allProducts: Product[] = [];
 let currentSearchQuery = '';
 let currentCategory = 'all';
-var countDownDate = new Date("Dec 25, 2025 00:00:00").getTime();
+let year: number = new Date().getFullYear(); 
+var countDownDate = new Date(`Dec 25, ${year} 00:00:00`).getTime();
 
 // Initialize the application
 async function init(): Promise<void> {
@@ -139,9 +140,14 @@ function countdown() {
     ${days}d ${hours}h ${minutes}m ${seconds}s`;
 
     // If the count down is finished, write some text
-    if (distance < 0) {
+    if (distance < 0 && distance > -86400000) {
       clearInterval(x);
-      countdownElement.innerHTML = "EXPIRED";
+      countdownElement.innerHTML = "🎉🎄🎉 Merry Christmas! 🎉🎄🎉";
+    }
+    else if (distance < -86400000) {
+      // Set countdown for next year
+      year += 1;
+      countDownDate = new Date(`Dec 25, ${year} 00:00:00`).getTime();
     }
   }, 1000);
 }
