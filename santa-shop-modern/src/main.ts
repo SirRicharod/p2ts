@@ -1,5 +1,5 @@
 import './style.css';
-import { fetchProducts } from './api';
+import { fetchProducts } from './api'; // service to get products
 import { searchProducts, filterProductsByCategory } from './filters';
 import { renderProducts } from './render';
 import type { Product } from './types';
@@ -33,6 +33,9 @@ async function init(): Promise<void> {
     console.log('🎄 Shop ready!');
   } catch (error) {
     console.error('Failed to initialize app:', error);
+  } finally {
+    // Hide spinner if used
+    // if (spinner) spinner.style.display = 'none';
   }
 }
 
@@ -42,9 +45,9 @@ function setupEventListeners(): void {
   const categorySelect = document.querySelector<HTMLSelectElement>('#category-select');
   const searchBtn = document.querySelector<HTMLButtonElement>('#search-btn');
   
-  if (searchBtn) {
-    searchBtn.addEventListener('click', handleSearch);
-  }
+    // cleaner way to assert non-null
+    searchBtn!.addEventListener('click', handleSearch);
+
   
   if (searchInput) {
     searchInput.addEventListener('keypress', (e) => {
@@ -97,7 +100,7 @@ async function updateDisplay(): Promise<void> {
     */
     renderProducts(filtered, '.grid');
   } catch (error) {
-    console.error('Error updating display:', error);
+      console.error('Error updating display:', error);
   }
 }
 

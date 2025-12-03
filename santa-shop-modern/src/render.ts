@@ -46,7 +46,7 @@ export function renderProducts(products: Product[], containerSelector: string): 
   if (products.length === 0) {
     container.innerHTML = `
       <div class="no-results">
-        ❄️ Brrr... No products found here! Just snow. ❄️
+        ❄️ Brrr... No products found here! Just snow; and its cold outside ❄️
       </div>
     `;
     return;
@@ -70,6 +70,5 @@ Visualizing the Execution
 If products has 3 items, the code executes like this internally:
 
 Takes Product 1 -> calls renderProductCard(Product 1) -> returns HTML string.
-Takes Product 2 -> calls renderProductCard(Product 2) ->
-returns HTML string.
+Takes Product 2 -> calls renderProductCard(Product 2) -> returns HTML string.
 */
