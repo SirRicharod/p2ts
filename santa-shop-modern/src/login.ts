@@ -96,7 +96,7 @@ const createUser = async (name: string, email: string, password: string, role: s
     // Hash the password before storing it
     // The number 10 is the "salt rounds" - higher = more secure but slower
     const hashedPassword = await bcrypt.hash(password, 10);
-    
+
     const response = await fetch(`${API_URL}/users`, {
         method: 'POST',
         headers: {
@@ -109,7 +109,7 @@ const createUser = async (name: string, email: string, password: string, role: s
             role: role
         })
     });
-    
+
     const newUser: User = await response.json();
     return newUser;
     // Why we return newUser
@@ -136,11 +136,11 @@ const createUser = async (name: string, email: string, password: string, role: s
 const updateUser = async (id: string, name: string, email: string, password: string, role: string, currentPassword: string): Promise<User> => {
     // If a new password was provided, hash it. Otherwise, keep the current one.
     let finalPassword = currentPassword;
-    
+
     if (password !== '') {
         finalPassword = await bcrypt.hash(password, 10);
     }
-    
+
     const response = await fetch(`${API_URL}/users/${id}`, {
         method: 'PUT',
         headers: {
@@ -154,7 +154,7 @@ const updateUser = async (id: string, name: string, email: string, password: str
             role: role
         })
     });
-    
+
     const updatedUser: User = await response.json();
     return updatedUser;
 };
@@ -228,7 +228,7 @@ const showLoginError = (message: string): void => {
  */
 const renderUsersTable = (users: User[]): void => {
     let html = '';
-    
+
     users.forEach((user) => {
         // Get a nice emoji for the role
         let roleEmoji = '🧝';
@@ -237,7 +237,7 @@ const renderUsersTable = (users: User[]): void => {
         } else if (user.role === 'logistics_manager') {
             roleEmoji = '📦';
         }
-        
+
         html += `
             <tr>
                 <td>${user.id}</td>
@@ -251,7 +251,7 @@ const renderUsersTable = (users: User[]): void => {
             </tr>
         `;
     });
-    
+
     usersTableBody.innerHTML = html;
 };
 
@@ -290,16 +290,16 @@ const loadDashboard = async (): Promise<void> => {
  * This function is called from onclick in the HTML
  */
 const editUser = (id: string, name: string, email: string, role: string, password: string): void => {
-  (document.getElementById('userId') as HTMLInputElement).value = id;
-  (document.getElementById('userName') as HTMLInputElement).value = name;
-  (document.getElementById('userEmail') as HTMLInputElement).value = email;
-  (document.getElementById('userRole') as HTMLSelectElement).value = role;
-  (document.getElementById('userPassword') as HTMLInputElement).value = '';
-  
-  // Store the current password in a data attribute so we can use it later
-  (document.getElementById('userPassword') as HTMLInputElement).dataset.currentPassword = password;
-  
-  showUserForm(true);
+    (document.getElementById('userId') as HTMLInputElement).value = id;
+    (document.getElementById('userName') as HTMLInputElement).value = name;
+    (document.getElementById('userEmail') as HTMLInputElement).value = email;
+    (document.getElementById('userRole') as HTMLSelectElement).value = role;
+    (document.getElementById('userPassword') as HTMLInputElement).value = '';
+
+    // Store the current password in a data attribute so we can use it later
+    (document.getElementById('userPassword') as HTMLInputElement).dataset.currentPassword = password;
+
+    showUserForm(true);
 };
 
 /**
@@ -308,7 +308,7 @@ const editUser = (id: string, name: string, email: string, role: string, passwor
  */
 const confirmDeleteUser = async (id: string, name: string): Promise<void> => {
     const confirmed = confirm(`Are you sure you want to remove ${name} from Santa's Workshop?`);
-    
+
     if (confirmed) {
         await deleteUser(id);
         await loadDashboard();
@@ -354,32 +354,41 @@ window.confirmDeleteUser = confirmDeleteUser;
  */
 loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    
+
     const email = (document.getElementById('loginEmail') as HTMLInputElement).value;
     const password = (document.getElementById('loginPassword') as HTMLInputElement).value;
-    
+
     // Find user by email
     const users = await getUserByEmail(email);
-    
+
     if (users.length === 0) {
         showLoginError('❌ User not found! Check your email address.');
         return;
     }
-    
+
     const user = users[0];
-    
+
     // Validate the password using bcrypt
     const isPasswordValid = await validatePassword(password, user.password);
-    
+
     if (!isPasswordValid) {
         showLoginError('❌ Wrong password! Try again.');
         return;
     }
-    
+
     // Login successful!
     currentUser = user;
-    showDashboard();
-    await loadDashboard();
+
+    // Persist login state for index.html to read
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('currentUserName', currentUser.name);
+    localStorage.setItem('currentUserRole', currentUser.role);
+
+    // Redirect to the store (index.html) so the user sees authenticated state there
+    // Using a redirect keeps the module contexts separate and relies on localStorage
+    // so index.html's `main.ts` can read the stored state on load.
+    window.location.href = 'index.html';
+    return;
 
     // loadDashboard() is an async function that fetches data from the API. We use await to make sure the data is loaded before continuing.
 
@@ -389,12 +398,12 @@ loginForm.addEventListener('submit', async (event) => {
     // Result: Table might refresh BEFORE the delete finishes → Deleted user still shows! ❌
 
 
-   // When to Use await
-   // Situation: Use await?
-   // Need the result before next step	✅ Yes
-   // Order matters	✅ Yes
-   // Fire and forget (don't care when it finishes)	❌ No
-   // In the code, the order matters - you want to delete first, then show the updated list! 🎄
+    // When to Use await
+    // Situation: Use await?
+    // Need the result before next step	✅ Yes
+    // Order matters	✅ Yes
+    // Fire and forget (don't care when it finishes)	❌ No
+    // In the code, the order matters - you want to delete first, then show the updated list! 🎄
 });
 
 /**
@@ -402,6 +411,11 @@ loginForm.addEventListener('submit', async (event) => {
  */
 logoutBtn.addEventListener('click', () => {
     currentUser = null;
+    // Clear persisted login state so index.html will show logged-out
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('currentUserName');
+    localStorage.removeItem('currentUserRole');
+
     showLogin();
     loginForm.reset();
 
@@ -438,13 +452,13 @@ cancelFormBtn.addEventListener('click', () => {
  */
 userForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    
+
     const id = (document.getElementById('userId') as HTMLInputElement).value;
     const name = (document.getElementById('userName') as HTMLInputElement).value;
     const email = (document.getElementById('userEmail') as HTMLInputElement).value;
     const password = (document.getElementById('userPassword') as HTMLInputElement).value;
     const role = (document.getElementById('userRole') as HTMLSelectElement).value;
-    
+
     if (id === '') {
         // Creating a new user
         if (password === '') {
@@ -457,7 +471,7 @@ userForm.addEventListener('submit', async (event) => {
         const currentPassword = (document.getElementById('userPassword') as HTMLInputElement).dataset.currentPassword || '';
         await updateUser(id, name, email, password, role, currentPassword);
     }
-    
+
     hideUserForm();
     await loadDashboard();
 });
@@ -466,5 +480,23 @@ userForm.addEventListener('submit', async (event) => {
 // INITIALIZATION
 // ============================================
 
-// When the page loads, show the login form
-showLogin();
+// When the page loads, initialize UI from localStorage (so login persists across pages)
+{
+    const stored = localStorage.getItem('isLoggedIn') === 'true';
+    if (stored) {
+        const name = localStorage.getItem('currentUserName') || '';
+        const role = localStorage.getItem('currentUserRole') || '';
+        // populate UI and load dashboard
+        currentUser = {
+            id: '',
+            name: name,
+            email: '',
+            password: '',
+            role: role
+        };
+        showDashboard();
+        loadDashboard();
+    } else {
+        showLogin();
+    }
+}

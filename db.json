@@ -27,6 +27,13 @@
       "email": "mas@mas.com",
       "password": "$2b$10$33ODTunYgGq8jNsmq0S7DeocqQhZ2BCjShXOcBAXI9S6kI48lpeR.",
       "role": "logistics_manager"
+    },
+    {
+      "id": "1ac3",
+      "name": "Lil B",
+      "email": "lilb@nob.com",
+      "password": "$2b$10$IpF6DJfSjxqmQoGKzCbuQ.XeyC9KNOK0bCaS7e1fGdIb.j9JMmR.K",
+      "role": "toy_maker"
     }
   ],
   "products": [

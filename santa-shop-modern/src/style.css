@@ -157,9 +157,6 @@ h2 {
 }
 
 .login {
-  position: fixed;
-  top: 20px;
-  right: 20px;
   background-color: #2ecc71;
   color: white;
   border: none;
@@ -169,6 +166,20 @@ h2 {
   font-size: 18px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transition: background-color 0.3s ease;
+}
+
+.login-text {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 18px;
+}
+
+.countdown {
+  text-align: center;
+  font-size: 2em;
+  color: #e67e22;
+  margin-bottom: 20px;
 }
 
 /* ❄️ SURPRISE: CSS SNOWFALL ANIMATION ❄️ */
