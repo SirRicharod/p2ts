@@ -8,6 +8,7 @@ import type { Product } from './types';
 let allProducts: Product[] = [];
 let currentSearchQuery = '';
 let currentCategory = 'all';
+var countDownDate = new Date("Dec 25, 2025 00:00:00").getTime();
 
 // Initialize the application
 async function init(): Promise<void> {
@@ -113,3 +114,36 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+function countdown() {
+  const countdownElement = document.getElementById('countdown');
+  if (!countdownElement) return;
+  // Update the count down every 1 second
+  var x = setInterval(function () {
+
+    // Get today's date and time
+    var now = new Date().getTime();
+
+    // Find the distance between now and the count down date
+    var distance = countDownDate - now;
+
+    // Time calculations for days, hours, minutes and seconds
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Display the result in the element with id="demo"
+    countdownElement.innerHTML = 
+    `Time until X-MAS<br>
+    ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    // If the count down is finished, write some text
+    if (distance < 0) {
+      clearInterval(x);
+      countdownElement.innerHTML = "EXPIRED";
+    }
+  }, 1000);
+}
+
+countdown();
