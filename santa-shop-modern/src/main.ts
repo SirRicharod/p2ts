@@ -12,6 +12,13 @@ let currentCategory = 'all';
 // Initialize the application
 async function init(): Promise<void> {
   try {
+
+    // We could show a spinner... large datasets (otherwise peeps think the app hangs)
+    // const spinner = document.querySelector<HTMLElement>('#loading-spinner');
+
+    // if (spinner) spinner.style.display = 'flex';
+    // and then in finally hide the spinner!
+
     console.log('🎅 Santa\'s Shop is loading...');
     
     // Fetch products
@@ -79,7 +86,15 @@ async function updateDisplay(): Promise<void> {
     let filtered = searchProducts(allProducts, currentSearchQuery);
     filtered = filterProductsByCategory(filtered, currentCategory);
     
-    // Render
+    // Render products (multiple containers possible)
+    /*
+    Why pass it as a parameter?
+    This makes the function reusable. You could render products into different containers:
+
+    renderProducts(featured, '.featured-grid');
+    renderProducts(onSale, '.sale-section');
+    renderProducts(filtered, '.grid');
+    */
     renderProducts(filtered, '.grid');
   } catch (error) {
     console.error('Error updating display:', error);
